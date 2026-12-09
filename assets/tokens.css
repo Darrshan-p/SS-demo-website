@@ -578,10 +578,10 @@
     --border-input: var(--color-neutral-400);
     --border-input-hover: var(--color-neutral-300);
     --border-focus: var(--color-brand-accent-400);
-    --interactive-primary-default: var(--color-brand-primary-300);
+    --interactive-primary-default: var(--color-brand-primary-500);
     --interactive-primary-hover: var(--color-brand-primary-200);
     --interactive-primary-active: var(--color-brand-primary-100);
-    --interactive-primary-text: var(--color-brand-primary-950);
+    --interactive-primary-text: var(--color-brand-primary-100);
     --interactive-secondary-default: var(--color-neutral-900);
     --interactive-secondary-hover: var(--color-neutral-800);
     --interactive-secondary-active: var(--color-neutral-700);

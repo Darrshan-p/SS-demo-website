@@ -15,19 +15,18 @@
 
 /* ---------- themed values for this layer ---------- */
 :root, [data-theme="light"] {
-  --blob-core: var(--color-brand-accent-400); --blob-mid: var(--color-brand-indigo-400); --blob-deep: var(--color-brand-primary-400); --blob-alpha: .78;
-  --aura-1: var(--color-brand-primary-300);
-  --aura-2: var(--color-brand-indigo-200);
-  --aura-3: var(--color-brand-primary-200);
-  --aura-4: var(--color-brand-accent-200);
+  --blob-core: #ffffff;
+  --blob-mid: -var(--color-brand-accent-500);
+  --blob-deep: -var(--color-logo-1);
+  --blob-alpha: .78;
+  --aura-1: #6e3daf;
+  --aura-2: #ffc2d1;
+  --aura-3: #ff8aae;
+  --aura-4: #ffe5ec;
   --aura-strength: .62;
-  --pat-ink: var(--color-brand-primary-500);
-  --pat-accent: var(--color-brand-accent-500);
-  --pat-alpha: .075;
-  --backdrop-a: color-mix(in srgb, var(--color-brand-primary-200) 75%, transparent);
-  --backdrop-b: color-mix(in srgb, var(--color-brand-indigo-200) 70%, transparent);
-  --backdrop-c: color-mix(in srgb, var(--color-brand-accent-100) 80%, transparent);
+  /* ...keep your existing --pat-* and --backdrop-* tokens below... */
 }
+
 [data-theme="dark"] {
   --blob-core: var(--color-brand-accent-400); --blob-mid: var(--color-brand-indigo-300); --blob-deep: var(--color-brand-primary-300); --blob-alpha: .85;
   --aura-1: var(--color-brand-primary-500);
@@ -341,7 +340,7 @@
    ========================================================================== */
 /* buttons: lift, soft brand shadow, press */
 .btn { transition: background-color .25s, color .25s, border-color .25s, box-shadow .35s var(--ease-out), transform .35s var(--ease-out); }
-.btn--primary:hover { box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--button-primary-background) 80%, transparent); }
+.btn--primary:hover { box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--button-primary-background) 50%, transparent); }
 .btn:active, .btn--primary:active, .btn--secondary:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
 .theme-toggle { transition: background-color .25s, color .25s, transform .35s var(--ease-out); }
 .theme-toggle:hover svg { transform: rotate(-18deg); }
@@ -456,3 +455,26 @@ a:hover .rcard__glyph { transform: translateY(-4px) rotate(-4deg); }
 
 /* hero controls stay legible over the glow: outline buttons get a solid page-coloured fill */
 .h3hero .btn--secondary, .v3hero .btn--secondary { background: color-mix(in srgb, var(--background-primary) 82%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ==========================================================================
+   Footer: SOFSCRIPT Navy from the logo (#18366C, --color-brand-primary-500),
+   light text, same in Light and Dark themes. Logo uses the one-colour
+   reversed version on this dark surface (as v3 does for dark mode).
+   ========================================================================== */
+.footer, [data-theme="dark"] .footer {
+  --footer-bg: var(--color-brand-primary-800);
+  --footer-text: var(--color-brand-primary-100);
+  --footer-muted: var(--color-brand-primary-200);
+  --footer-line: color-mix(in srgb, var(--color-neutral-0) 16%, transparent);
+  background: var(--footer-bg); color: var(--footer-muted); border-top: 0;
+}
+.footer h2 { color: var(--color-neutral-0); }
+.footer p, .footer__about p, .footer__legal, .footer__legal span { color: var(--footer-muted); }
+.footer a { color: var(--footer-text); }
+.footer a:hover, .footer a:focus-visible { color: var(--color-neutral-0); }
+.footer .logo path, .footer .logo rect, .footer .logo polygon { fill: var(--color-neutral-0); }
+.footer .social a { color: var(--color-neutral-0); background: color-mix(in srgb, var(--color-neutral-0) 8%, transparent); border-color: var(--footer-line); }
+.footer .social a:hover { background: color-mix(in srgb, var(--color-neutral-0) 16%, transparent); }
+.footer__certs span { color: var(--footer-text); background: color-mix(in srgb, var(--color-neutral-0) 6%, transparent); border-color: var(--footer-line); }
+.footer__legal { border-top-color: var(--footer-line); }
+.footer :focus-visible { box-shadow: 0 0 0 3px var(--footer-bg), 0 0 0 5px var(--color-brand-accent-400); }
