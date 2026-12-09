@@ -119,3 +119,38 @@
     place(false);
   });
 }
+
+/* ---------- v4.6 back to top: arrow-only button, shown once the page has scrolled ---------- */
+{
+  const d = document;
+  const reduceQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const btn = d.createElement('button');
+  btn.type = 'button';
+  btn.className = 'totop';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.title = 'Back to top';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  d.body.appendChild(btn);
+
+  /* appear after about two thirds of a screen; hide again near the top */
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const on = window.scrollY > Math.max(320, window.innerHeight * 0.66);
+    btn.classList.toggle('is-on', on);
+    btn.tabIndex = on ? 0 : -1;
+  };
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  addEventListener('hashchange', () => setTimeout(request, 600));
+  update();
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceQ.matches ? 'auto' : 'smooth' });
+    /* move keyboard focus to the top of the visible page without a second jump */
+    const route = d.querySelector('.route:not([hidden])') || d;
+    const h1 = route.querySelector('h1');
+    if (h1) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  });
+}
