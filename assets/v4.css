@@ -478,3 +478,35 @@ a:hover .rcard__glyph { transform: translateY(-4px) rotate(-4deg); }
 .footer__certs span { color: var(--footer-text); background: color-mix(in srgb, var(--color-neutral-0) 6%, transparent); border-color: var(--footer-line); }
 .footer__legal { border-top-color: var(--footer-line); }
 .footer :focus-visible { box-shadow: 0 0 0 3px var(--footer-bg), 0 0 0 5px var(--color-brand-accent-400); }
+
+/* ======================= v4.6: breadcrumbs removed, back to top ======================= */
+/* inner heroes lost the breadcrumb row: give the title back a little room above it */
+.v3hero { padding-top: clamp(40px, 5vw, 72px); }
+
+/* back-to-top: arrow-only, fixed bottom right, appears after scrolling down */
+.totop {
+  position: fixed; z-index: 40;
+  right: calc(max(16px, 2.5vw) + env(safe-area-inset-right, 0px));
+  bottom: calc(max(16px, 2.5vw) + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--button-primary-background); color: var(--button-primary-text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-neutral-0) 18%, transparent), var(--elevation-3);
+  opacity: 0; visibility: hidden; transform: translateY(16px) scale(.85);
+  transition: opacity 320ms var(--ease-standard), transform 450ms var(--ease-emphasised), visibility 0s linear 450ms,
+              background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+}
+.totop.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.totop svg { width: 20px; height: 20px; transition: transform var(--dur-base) var(--ease-standard); }
+.totop:hover { background: var(--button-primary-background-hover); transform: translateY(-2px); }
+.totop:hover svg { transform: translateY(-2px); }
+.totop:active { background: var(--button-primary-background-active); transform: scale(.94); }
+.totop:focus-visible { outline: none; box-shadow: var(--focus-ring), var(--elevation-3); border-radius: 50%; }
+/* keep it off the open mobile menu */
+body:has(.drawer.is-open) .totop { opacity: 0; visibility: hidden; }
+@media (max-width: 680px) { .totop { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) {
+  .totop, .totop.is-on, .totop:hover, .totop:active { transform: none; }
+  .totop:hover svg { transform: none; }
+}
+@media print { .totop { display: none; } }
